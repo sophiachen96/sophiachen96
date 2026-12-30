@@ -10,6 +10,7 @@
 <a href="https://sophiachen96.github.io"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sophiachen96/sophiachen96/refs/heads/output/website-dark.svg"><img alt="Website" src="https://raw.githubusercontent.com/sophiachen96/sophiachen96/refs/heads/output/website-light.svg"></picture></a>
 <a href="https://www.linkedin.com/in/sophiachen96/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sophiachen96/sophiachen96/refs/heads/output/linkedin-dark.svg"><img alt="LinkedIn" src="https://raw.githubusercontent.com/sophiachen96/sophiachen96/refs/heads/output/linkedin-light.svg"></picture></a>
 <a href="mailto:sophiachen5968@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sophiachen96/sophiachen96/refs/heads/output/email-dark.svg"><img alt="Email" src="https://raw.githubusercontent.com/sophiachen96/sophiachen96/refs/heads/output/email-light.svg"></picture></a>
+<a href="https://www.instagram.com/marshmellowdeww/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sophiachen96/sophiachen96/refs/heads/output/instagram-dark.svg"><img alt="Instagram" src="https://raw.githubusercontent.com/sophiachen96/sophiachen96/refs/heads/output/instagram-light.svg"></picture></a>
 
 ### Tech stack
 
