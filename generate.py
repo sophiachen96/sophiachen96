@@ -171,7 +171,10 @@ def draw(days, c):
         d = 6 + i * 10.5 + rnd.uniform(-3, 3)
         h, l, o = rnd.uniform(24, 42) * (1 - d / 330), rnd.uniform(-9, 9), rnd.uniform(.55, 1) * (1 - d / 300)
         stalks += wheat(d, h, l, o) + wheat(width - d, h * rnd.uniform(.9, 1.1), -l, o)
-    trails = "".join('<path class="tr" style="--n:%dpx;stroke-dasharray:%d %d" d="%s" stroke-width="%.1f" opacity="%.2f"/>' % (n, n, length + 400, path, w, o) for n, w, o in ((190, 1.2, .5), (120, 2.6, .4), (60, 4.5, .4)))
+    # Mem's ribbon: many copies of the same line, each a little longer and thinner, so it narrows smoothly to a point
+    trails = '<path id="way" d="%s"/>' % path
+    ribbon = "".join('<use href="#way" class="tr" style="--n:%.1fpx" stroke-dasharray="%.1f %d" stroke-width="%.2f"/>' % (n, n, length + 400, 5.2 * (1 - k / 32) ** 1.15)
+                     for k, n in ((k, 24 + 176 * k / 31) for k in range(32)))
     grad = lambda i, cols, extra="": '<linearGradient id="%s" %s>%s</linearGradient>' % (i, extra, "".join('<stop offset="%.2f" stop-color="%s"/>' % (k / (len(cols) - 1), v) for k, v in enumerate(cols)))
     span = 'gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="%d" y2="60"' % width
     r = c["ripple"]
@@ -199,7 +202,7 @@ text{{font:11px system-ui,-apple-system,"Segoe UI",sans-serif;fill:{c["text"]}}}
 <radialGradient id="halo"><stop stop-color="{c["glow"]}" stop-opacity=".75"/><stop offset="1" stop-color="{c["glow"]}" stop-opacity="0"/></radialGradient>
 <radialGradient id="rip"><stop offset=".3" stop-color="{r[0]}" stop-opacity="0"/><stop offset=".62" stop-color="{r[0]}" stop-opacity=".65"/><stop offset=".8" stop-color="{r[1]}" stop-opacity=".8"/><stop offset=".92" stop-color="{r[2]}" stop-opacity=".8"/><stop offset="1" stop-color="{r[2]}" stop-opacity="0"/></radialGradient>
 <radialGradient id="near"><stop stop-color="{r[1]}" stop-opacity=".6"/><stop offset="1" stop-color="{r[0]}" stop-opacity="0"/></radialGradient>
-<clipPath id="days"><path d="{boxes}"/></clipPath><clipPath id="card"><rect width="{width}" height="{height}" rx="10"/></clipPath></defs>
+<clipPath id="days"><path d="{boxes}"/></clipPath>{trails}<clipPath id="card"><rect width="{width}" height="{height}" rx="10"/></clipPath></defs>
 <g clip-path="url(#card)"><rect width="{width}" height="{height}" fill="url(#bg)"/>
 <g fill="{c["spark"]}">{sparks}</g>
 <g fill="{c["wheat"]}" stroke="{c["wheat"]}" stroke-width="0" opacity="{c["wheat_o"]}">{stalks}</g>
@@ -208,7 +211,7 @@ text{{font:11px system-ui,-apple-system,"Segoe UI",sans-serif;fill:{c["text"]}}}
 <g clip-path="url(#days)">{"".join(ripples)}<circle class="go" r="62" fill="url(#near)"/></g>
 <g fill="{c["petal"]}" opacity=".55">{"".join(buds)}</g>
 <g fill="{c["petal"]}" opacity=".6">{petals}</g>
-{trails}
+<g opacity=".75">{ribbon}</g>
 {"".join(flowers)}
 <g class="go">{SPRITE}</g></g>
 </svg>'''
