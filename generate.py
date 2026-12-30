@@ -5,31 +5,36 @@ blooms as it passes, and sends a ripple of light over the other days.
 
   python generate.py USERNAME        reads the real calendar (needs GITHUB_TOKEN)
   python generate.py --file days.json   reads [["2026-01-04", 0, 0], ...] = date, count, level 0-4
-Writes light.svg and dark.svg into ./dist
+Writes the pictures for the profile page into ./dist, each in a light and a dark version
 """
 import datetime, json, math, os, random, sys, urllib.request
+
+import cards
 
 STEP, CELL, LEFT, TOP = 16, 12, 26, 36
 SECONDS, CROSS = 18, 80          # length of one loop; the crossing ends at this % of it
 MAX_RIPPLES = 12
 LEVEL = {"NONE": 0, "FIRST_QUARTILE": 1, "SECOND_QUARTILE": 2, "THIRD_QUARTILE": 3, "FOURTH_QUARTILE": 4}
-LIGHT = dict(bg=("#f3ecf8", "#fdeef0", "#fff5dc"), text="#704b86", line=("#a988bd", "#d892a2", "#dcb164"), empty=.42,
+LIGHT = dict(dark=False, bg=("#f3ecf8", "#fdeef0", "#fff5dc"), text="#704b86", line=("#a988bd", "#d892a2", "#dcb164"), empty=.42,
              ripple=("#b98fdc", "#f09ab8", "#ffd27a"), wheat="#d9ab58", wheat_o=.5, petal="#eba6c0", spark="#b79ad6",
              trail=("#c9a4e6", "#f5a3bf", "#ffd587"), glow="#ffd98f", flower=("#f7b3cd", "#f093b8", "#d987b4", "#b77fcb"))
-DARK = dict(bg=("#1b1533", "#2a1a3a", "#36233a"), text="#d9c3ea", line=("#9c80c4", "#c987a4", "#cfa866"), empty=.34,
+DARK = dict(dark=True, bg=("#1b1533", "#2a1a3a", "#36233a"), text="#d9c3ea", line=("#9c80c4", "#c987a4", "#cfa866"), empty=.34,
             ripple=("#a884e0", "#f28db4", "#ffd27a"), wheat="#d9ab58", wheat_o=.4, petal="#e79abb", spark="#efe2ff",
             trail=("#b594ec", "#f79cc0", "#ffd587"), glow="#ffcf80", flower=("#fbd3e2", "#f3a5c4", "#e48cbb", "#c48fdc"))
 
 
 def fetch(user):
-    q = "query($u:String!){user(login:$u){contributionsCollection{contributionCalendar{weeks{contributionDays{date contributionCount contributionLevel}}}}}}"
+    q = "query($u:String!){user(login:$u){createdAt repositories(privacy:PUBLIC,ownerAffiliations:OWNER){totalCount} contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date contributionCount contributionLevel}}}}}}"
     req = urllib.request.Request("https://api.github.com/graphql", json.dumps({"query": q, "variables": {"u": user}}).encode(),
                                  {"Authorization": "Bearer " + os.environ["GITHUB_TOKEN"], "Content-Type": "application/json"})
     data = json.load(urllib.request.urlopen(req, timeout=30))
     if data.get("errors") or not data["data"]["user"]:
         sys.exit("GitHub did not return the calendar: %s" % data.get("errors"))
-    weeks = data["data"]["user"]["contributionsCollection"]["contributionCalendar"]["weeks"]
-    return [(d["date"], d["contributionCount"], LEVEL[d["contributionLevel"]]) for w in weeks for d in w["contributionDays"]]
+    person = data["data"]["user"]
+    calendar = person["contributionsCollection"]["contributionCalendar"]
+    joined = datetime.date.fromisoformat(person["createdAt"][:10]).strftime("Joined GitHub in %B %Y")
+    days = [(d["date"], d["contributionCount"], LEVEL[d["contributionLevel"]]) for w in calendar["weeks"] for d in w["contributionDays"]]
+    return days, calendar["totalContributions"], person["repositories"]["totalCount"], joined
 
 
 def layout(days):
@@ -212,11 +217,16 @@ text{{font:11px system-ui,-apple-system,"Segoe UI",sans-serif;fill:{c["text"]}}}
 if __name__ == "__main__":
     if len(sys.argv) == 3 and sys.argv[1] == "--file":
         days = json.load(open(sys.argv[2]))
+        total, repos, joined = sum(d[1] for d in days), 2, "Joined GitHub (your real date goes here)"
     elif len(sys.argv) == 2:
-        days = fetch(sys.argv[1])
+        days, total, repos, joined = fetch(sys.argv[1])
     else:
         sys.exit(__doc__)
     os.makedirs("dist", exist_ok=True)
     for name, colours in (("light", LIGHT), ("dark", DARK)):
-        with open("dist/%s.svg" % name, "w") as f:
-            f.write(draw(days, colours))
+        pictures = {name: draw(days, colours), "stats-" + name: cards.stats("Sophia Chen", days, total, repos, joined, colours)}
+        for file, label, icon in cards.SOCIALS + cards.TOOLS:
+            pictures["%s-%s" % (file, name)] = cards.pill(label, icon, colours)
+        for file, picture in pictures.items():
+            with open("dist/%s.svg" % file, "w") as f:
+                f.write(picture)
