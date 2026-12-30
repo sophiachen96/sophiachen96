@@ -225,7 +225,7 @@ if __name__ == "__main__":
     os.makedirs("dist", exist_ok=True)
     for name, colours in (("light", LIGHT), ("dark", DARK)):
         pictures = {name: draw(days, colours), "stats-" + name: cards.stats("Sophia Chen", days, total, repos, joined, colours)}
-        for file, label, icon in cards.SOCIALS + cards.TOOLS:
+        for file, label, icon in cards.SOCIALS + cards.LANGUAGES + cards.TOOLS:
             pictures["%s-%s" % (file, name)] = cards.pill(label, icon, colours)
         for file, picture in pictures.items():
             with open("dist/%s.svg" % file, "w") as f:
