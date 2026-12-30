@@ -1,4 +1,4 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sophiachen96/sophiachen96/output/dark.svg"><img alt="A year of my GitHub contributions. A little pink fairy floats across, and every day with a contribution blooms into a flower." src="https://raw.githubusercontent.com/sophiachen96/sophiachen96/output/light.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sophiachen96/sophiachen96/refs/heads/output/dark.svg"><img alt="A year of my GitHub contributions. A little pink fairy floats across, and every day with a contribution blooms into a flower." src="https://raw.githubusercontent.com/sophiachen96/sophiachen96/refs/heads/output/light.svg"></picture>
 
 ### About me
 
@@ -7,16 +7,16 @@
 
 ### Socials
 
-<a href="https://sophiachen96.github.io"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sophiachen96/sophiachen96/output/website-dark.svg"><img alt="Website" src="https://raw.githubusercontent.com/sophiachen96/sophiachen96/output/website-light.svg"></picture></a>
-<a href="https://www.linkedin.com/in/sophiachen96/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sophiachen96/sophiachen96/output/linkedin-dark.svg"><img alt="LinkedIn" src="https://raw.githubusercontent.com/sophiachen96/sophiachen96/output/linkedin-light.svg"></picture></a>
-<a href="mailto:sophiachen5968@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sophiachen96/sophiachen96/output/email-dark.svg"><img alt="Email" src="https://raw.githubusercontent.com/sophiachen96/sophiachen96/output/email-light.svg"></picture></a>
+<a href="https://sophiachen96.github.io"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sophiachen96/sophiachen96/refs/heads/output/website-dark.svg"><img alt="Website" src="https://raw.githubusercontent.com/sophiachen96/sophiachen96/refs/heads/output/website-light.svg"></picture></a>
+<a href="https://www.linkedin.com/in/sophiachen96/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sophiachen96/sophiachen96/refs/heads/output/linkedin-dark.svg"><img alt="LinkedIn" src="https://raw.githubusercontent.com/sophiachen96/sophiachen96/refs/heads/output/linkedin-light.svg"></picture></a>
+<a href="mailto:sophiachen5968@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sophiachen96/sophiachen96/refs/heads/output/email-dark.svg"><img alt="Email" src="https://raw.githubusercontent.com/sophiachen96/sophiachen96/refs/heads/output/email-light.svg"></picture></a>
 
 ### Tech stack
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sophiachen96/sophiachen96/output/word-dark.svg"><img alt="Microsoft Word" src="https://raw.githubusercontent.com/sophiachen96/sophiachen96/output/word-light.svg"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sophiachen96/sophiachen96/output/excel-dark.svg"><img alt="Microsoft Excel" src="https://raw.githubusercontent.com/sophiachen96/sophiachen96/output/excel-light.svg"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sophiachen96/sophiachen96/output/acrobat-dark.svg"><img alt="Adobe Acrobat" src="https://raw.githubusercontent.com/sophiachen96/sophiachen96/output/acrobat-light.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sophiachen96/sophiachen96/refs/heads/output/word-dark.svg"><img alt="Microsoft Word" src="https://raw.githubusercontent.com/sophiachen96/sophiachen96/refs/heads/output/word-light.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sophiachen96/sophiachen96/refs/heads/output/excel-dark.svg"><img alt="Microsoft Excel" src="https://raw.githubusercontent.com/sophiachen96/sophiachen96/refs/heads/output/excel-light.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sophiachen96/sophiachen96/refs/heads/output/acrobat-dark.svg"><img alt="Adobe Acrobat" src="https://raw.githubusercontent.com/sophiachen96/sophiachen96/refs/heads/output/acrobat-light.svg"></picture>
 
 ### GitHub stats
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sophiachen96/sophiachen96/output/stats-dark.svg"><img alt="My GitHub stats" src="https://raw.githubusercontent.com/sophiachen96/sophiachen96/output/stats-light.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sophiachen96/sophiachen96/refs/heads/output/stats-dark.svg"><img alt="My GitHub stats" src="https://raw.githubusercontent.com/sophiachen96/sophiachen96/refs/heads/output/stats-light.svg"></picture>
