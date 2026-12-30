@@ -13,6 +13,12 @@
 
 ### Tech stack
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sophiachen96/sophiachen96/refs/heads/output/python-dark.svg"><img alt="Python" src="https://raw.githubusercontent.com/sophiachen96/sophiachen96/refs/heads/output/python-light.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sophiachen96/sophiachen96/refs/heads/output/java-dark.svg"><img alt="Java" src="https://raw.githubusercontent.com/sophiachen96/sophiachen96/refs/heads/output/java-light.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sophiachen96/sophiachen96/refs/heads/output/javascript-dark.svg"><img alt="JavaScript" src="https://raw.githubusercontent.com/sophiachen96/sophiachen96/refs/heads/output/javascript-light.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sophiachen96/sophiachen96/refs/heads/output/csharp-dark.svg"><img alt="C#" src="https://raw.githubusercontent.com/sophiachen96/sophiachen96/refs/heads/output/csharp-light.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sophiachen96/sophiachen96/refs/heads/output/cplusplus-dark.svg"><img alt="C++" src="https://raw.githubusercontent.com/sophiachen96/sophiachen96/refs/heads/output/cplusplus-light.svg"></picture>
+
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sophiachen96/sophiachen96/refs/heads/output/word-dark.svg"><img alt="Microsoft Word" src="https://raw.githubusercontent.com/sophiachen96/sophiachen96/refs/heads/output/word-light.svg"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sophiachen96/sophiachen96/refs/heads/output/excel-dark.svg"><img alt="Microsoft Excel" src="https://raw.githubusercontent.com/sophiachen96/sophiachen96/refs/heads/output/excel-light.svg"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sophiachen96/sophiachen96/refs/heads/output/acrobat-dark.svg"><img alt="Adobe Acrobat" src="https://raw.githubusercontent.com/sophiachen96/sophiachen96/refs/heads/output/acrobat-light.svg"></picture>
